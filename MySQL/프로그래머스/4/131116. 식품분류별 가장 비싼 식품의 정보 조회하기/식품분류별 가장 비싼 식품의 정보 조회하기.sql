@@ -1,0 +1,17 @@
+-- 코드를 입력하세요
+WITH ranked AS (
+    SELECT
+    CATEGORY,
+    PRICE,
+    PRODUCT_NAME,
+    RANK() OVER (PARTITION BY CATEGORY ORDER BY PRICE DESC) AS rnk
+    FROM FOOD_PRODUCT
+)
+SELECT
+    CATEGORY,
+    PRICE AS MAX_PRICE,
+    PRODUCT_NAME
+FROM ranked
+WHERE rnk = 1 AND
+    CATEGORY IN ('과자', '국', '김치', '식용유')
+ORDER BY MAX_PRICE DESC
