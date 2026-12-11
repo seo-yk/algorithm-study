@@ -26,13 +26,13 @@ def solution(board):
         
         for i in range(4):
             nx, ny = x, y
-            visited[nx][ny] = True
             
             while 0 <= nx + dx[i] < n and 0 <= ny + dy[i] < m and board[nx + dx[i]][ny + dy[i]] != 'D':
                 nx = nx + dx[i]
                 ny = ny + dy[i]
             
             if not visited[nx][ny]:
+                visited[nx][ny] = True
                 q.append((nx, ny, cnt+1))
 
     return -1
