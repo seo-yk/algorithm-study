@@ -1,16 +1,16 @@
 def solution(numbers, target):
     answer = 0
-    N = len(numbers)
     
-    def dfs(sum, start):
+    def dfs(sum, idx):
         nonlocal answer
-        if start == N:
+        
+        if idx == len(numbers):
             if sum == target:
                 answer += 1
             return
         
-        dfs(sum-numbers[start], start+1)
-        dfs(sum+numbers[start], start+1)
-            
+        dfs(sum+numbers[idx], idx+1)
+        dfs(sum-numbers[idx], idx+1)
+    
     dfs(0, 0)
     return answer
