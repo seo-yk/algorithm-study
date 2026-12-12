@@ -1,11 +1,17 @@
+from collections import defaultdict, Counter
 def solution(clothes):
-    cd = {}
+    
+    d = defaultdict(int)
     
     for c in clothes:
-        cd[c[1]] = cd.get(c[1], 0) + 1
-    
-    cnt = 1
-    for x, y in cd.items():
-        cnt = cnt * (y + 1)
+        name, type = c
+        d[type] += 1
         
-    return cnt-1
+    comb = 1
+    for k, v in d.items():
+        comb *= v + 1
+        
+    return comb-1
+        
+        
+    
