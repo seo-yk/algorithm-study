@@ -1,26 +1,17 @@
-from collections import deque
-
 def solution(s):
+    temp = list(s)
+    left = 0
+    right = 0
     
-    if s.startswith(')') and s.endswith('('):
-        return False
-    
-    if len(s) % 2 != 0:
-        return False
-    
-    sq = deque(s)
-    cnt = 0
-    while sq:
+    while temp:
+        t = temp.pop()
         
-        cur = sq.popleft()
-        
-        if cnt < 0:
-            print('무야호')
+        if right < left:
             return False
         
-        if cur == '(':
-            cnt += 1
-        else:
-            cnt -= 1
+        if t == ')':
+            right += 1
+        elif t == '(':
+            left += 1
     
-    return cnt == 0
+    return left == right
